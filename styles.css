@@ -1,0 +1,266 @@
+/* ============================================================
+   RPN Calculator — clean modern dark theme
+   ============================================================ */
+
+:root {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --surface-2: #232734;
+  --border: #2e3342;
+  --text: #e8eaf0;
+  --text-dim: #9aa0b0;
+  --accent: #5b8cff;
+  --accent-hover: #6f9aff;
+  --op: #2a3040;
+  --op-hover: #333b50;
+  --danger: #ff6b6b;
+  --success: #4ade80;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "SF Mono", "Cascadia Code", "Consolas", monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font);
+  background: radial-gradient(1200px 800px at 50% -10%, #1a2035 0%, var(--bg) 55%);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+/* ---------- Shell ---------- */
+
+.calculator {
+  width: 100%;
+  max-width: 380px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 6px);
+  padding: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.calculator__header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.calculator__title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Stack display ---------- */
+
+.stack {
+  margin-bottom: 16px;
+}
+
+.stack__display {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  min-height: 120px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.stack__empty {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  text-align: center;
+  align-self: center;
+  margin: auto;
+}
+
+.stack__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 1.15rem;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  color: var(--text-dim);
+}
+
+.stack__row--top {
+  color: var(--text);
+  background: var(--surface-2);
+  font-weight: 600;
+  font-size: 1.35rem;
+}
+
+.stack__label {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  opacity: 0.7;
+}
+
+.stack__hint {
+  min-height: 20px;
+  margin-top: 8px;
+  font-size: 0.8rem;
+  text-align: center;
+  color: var(--danger);
+}
+
+.stack__hint--ok {
+  color: var(--success);
+}
+
+/* ---------- Current value display ---------- */
+
+.entry {
+  margin-bottom: 16px;
+}
+
+.entry__display {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 1.7rem;
+  line-height: 1.2;
+  text-align: right;
+  color: var(--text);
+  min-height: 1.4em;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
+
+.entry__display--empty {
+  color: var(--text-dim);
+  opacity: 0.45;
+}
+
+/* ---------- Button pads ---------- */
+
+.pad {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.pad--keys {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.pad--actions {
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 0;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  font-family: var(--font);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 8px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.05s;
+  user-select: none;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn--enter {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-size: 1.05rem;
+  padding: 16px 8px;
+}
+
+.btn--enter:hover {
+  background: var(--accent-hover);
+}
+
+/* Tall Enter button: rightmost column, spanning the four digit rows */
+.btn--tall {
+  grid-column: 5;
+  grid-row: 1 / span 4;
+}
+
+.btn--enter.btn--tall {
+  font-size: 0.95rem;
+  padding: 16px 4px;
+}
+
+.btn--op {
+  background: var(--op);
+  font-size: 1.4rem;
+  padding: 16px 8px;
+}
+
+.btn--op:hover {
+  background: var(--op-hover);
+}
+
+.btn--digit {
+  background: var(--surface-2);
+  font-size: 1.25rem;
+  padding: 16px 8px;
+}
+
+.btn--digit:hover {
+  background: #2c3140;
+}
+
+.btn--zero {
+  grid-column: span 2;
+}
+
+.btn--ctrl {
+  background: var(--surface-2);
+  font-size: 1.1rem;
+  color: var(--text-dim);
+  padding: 12px 8px;
+}
+
+.btn--ctrl:hover {
+  background: #2c3140;
+  color: var(--text);
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 420px) {
+  .calculator {
+    padding: 18px;
+  }
+  .btn--op {
+    font-size: 1.2rem;
+  }
+}

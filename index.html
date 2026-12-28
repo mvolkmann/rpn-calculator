@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RPN Calculator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="calculator" role="application" aria-label="RPN calculator">
+    <header class="calculator__header">
+      <h1 class="calculator__title">RPN Calculator</h1>
+    </header>
+
+    <!-- Stack register -->
+    <section class="stack" aria-label="Stack register" aria-live="polite">
+      <div class="stack__display" id="stackDisplay">
+        <div class="stack__empty" id="stackEmpty">Stack is empty</div>
+      </div>
+      <div class="stack__hint" id="stackHint" role="status"></div>
+    </section>
+
+    <!-- Current value being entered via the digit buttons -->
+    <section class="entry" aria-label="Current value">
+      <div class="entry__display entry__display--empty" id="entryDisplay" aria-label="Current value">0</div>
+    </section>
+
+    <!-- Digit keypad + operators (Enter is a tall button on the right) -->
+    <section class="pad pad--keys" aria-label="Digits and operators">
+      <button type="button" class="btn btn--digit" data-digit="7">7</button>
+      <button type="button" class="btn btn--digit" data-digit="8">8</button>
+      <button type="button" class="btn btn--digit" data-digit="9">9</button>
+      <button type="button" class="btn btn--op" data-op="/" aria-label="Divide">&divide;</button>
+
+      <button type="button" class="btn btn--digit" data-digit="4">4</button>
+      <button type="button" class="btn btn--digit" data-digit="5">5</button>
+      <button type="button" class="btn btn--digit" data-digit="6">6</button>
+      <button type="button" class="btn btn--op" data-op="*" aria-label="Multiply">&times;</button>
+
+      <button type="button" class="btn btn--digit" data-digit="1">1</button>
+      <button type="button" class="btn btn--digit" data-digit="2">2</button>
+      <button type="button" class="btn btn--digit" data-digit="3">3</button>
+      <button type="button" class="btn btn--op" data-op="-" aria-label="Subtract">&minus;</button>
+
+      <button type="button" class="btn btn--digit btn--zero" data-digit="0">0</button>
+      <button type="button" class="btn btn--digit" data-digit="." aria-label="Decimal point">.</button>
+      <button type="button" class="btn btn--op" data-op="+" aria-label="Add">+</button>
+
+      <button type="button" class="btn btn--enter btn--tall" id="btnEnter" aria-label="Enter current value onto stack">Enter</button>
+    </section>
+
+    <!-- Bottom row: sign, delete digit, drop, clear -->
+    <section class="pad pad--actions" aria-label="Actions">
+      <button type="button" class="btn btn--ctrl" id="btnSign" aria-label="Change sign">&plusmn;</button>
+      <button type="button" class="btn btn--ctrl" id="btnBackspace" aria-label="Delete last digit">&#9003;</button>
+      <button type="button" class="btn btn--ctrl" id="btnDrop" aria-label="Drop top value">Drop</button>
+      <button type="button" class="btn btn--ctrl" id="btnClear" aria-label="Clear all">C</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
