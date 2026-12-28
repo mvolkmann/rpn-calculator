@@ -16,11 +16,11 @@
   const stackEmpty = document.getElementById("stackEmpty");
   const stackHint = document.getElementById("stackHint");
   const entryDisplay = document.getElementById("entryDisplay");
-  const btnEnter = document.getElementById("btnEnter");
+  const btnPush = document.getElementById("btnPush");
   const btnBackspace = document.getElementById("btnBackspace");
   const btnSign = document.getElementById("btnSign");
   const btnClear = document.getElementById("btnClear");
-  const btnDrop = document.getElementById("btnDrop");
+  const btnPop = document.getElementById("btnPop");
 
   // ---------- Number formatting (stack display) ----------
   // Trims floating-point noise and falls back to exponent form for extremes.
@@ -110,7 +110,7 @@
     render();
   }
 
-  function drop() {
+  function popStack() {
     if (stack.length === 0) {
       setHint("Stack is empty.", false);
       return;
@@ -189,26 +189,16 @@
       return;
     }
 
-    // Show up to the last 6 entries; top of stack sits at the bottom (most prominent).
-    const visible = stack.slice(-6);
-    const startIndex = stack.length - visible.length;
-
-    if (stack.length > visible.length) {
-      const more = document.createElement("div");
-      more.className = "stack__label";
-      more.style.textAlign = "center";
-      more.textContent = "… " + (stack.length - visible.length) + " more below";
-      stackDisplay.appendChild(more);
-    }
-
-    visible.forEach((value, i) => {
-      const isTop = i === visible.length - 1;
+    // Render the entire stack, oldest first and the top of the stack last.
+    // The display is a scrollable window sized to show five rows at a time.
+    stack.forEach((value, i) => {
+      const isTop = i === stack.length - 1;
       const row = document.createElement("div");
       row.className = "stack__row" + (isTop ? " stack__row--top" : "");
 
       const label = document.createElement("span");
       label.className = "stack__label";
-      label.textContent = isTop ? "T" : String(startIndex + i + 1);
+      label.textContent = isTop ? "T" : String(i + 1);
 
       const val = document.createElement("span");
       val.textContent = formatNumber(value);
@@ -217,6 +207,9 @@
       row.appendChild(val);
       stackDisplay.appendChild(row);
     });
+
+    // Keep the top of the stack (the bottom of the list) in view.
+    stackDisplay.scrollTop = stackDisplay.scrollHeight;
   }
 
   function render() {
@@ -242,9 +235,9 @@
     btn.addEventListener("click", () => handleOperator(btn.dataset.op));
   });
 
-  btnEnter.addEventListener("click", () => {
+  btnPush.addEventListener("click", () => {
     if (currentEntry === "") {
-      setHint("Nothing to enter.", false);
+      setHint("Nothing to push.", false);
       return;
     }
     commitEntry();
@@ -253,7 +246,7 @@
 
   btnBackspace.addEventListener("click", backspace);
   btnSign.addEventListener("click", toggleSign);
-  btnDrop.addEventListener("click", drop);
+  btnPop.addEventListener("click", popStack);
   btnClear.addEventListener("click", clearAll);
 
   // ---------- Init ----------

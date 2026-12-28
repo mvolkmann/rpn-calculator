@@ -72,16 +72,26 @@ body {
 }
 
 .stack__display {
+  --stack-row: 38px;   /* height of one stack row */
+  --stack-gap: 6px;    /* vertical gap between rows */
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  min-height: 120px;
+  /* A fixed, scrollable window that shows five rows at a time:
+     5 rows + 4 gaps + top/bottom padding. */
+  height: calc(var(--stack-row) * 5 + var(--stack-gap) * 4 + 28px);
   padding: 14px;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  gap: 6px;
-  overflow: hidden;
+  gap: var(--stack-gap);
+  overflow-y: auto;
+}
+
+/* When the stack is shorter than the window, sit the rows at the bottom; when
+   it overflows, keep the whole list scrollable (a plain justify-content:flex-end
+   would clip the overflowing top). */
+.stack__display > .stack__row:first-child {
+  margin-top: auto;
 }
 
 .stack__empty {
@@ -94,8 +104,10 @@ body {
 
 .stack__row {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
+  height: var(--stack-row);
+  flex: 0 0 auto;
   font-family: var(--mono);
   font-size: 1.15rem;
   padding: 4px 8px;
@@ -167,7 +179,7 @@ body {
 }
 
 .pad--actions {
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   margin-bottom: 0;
 }
 
@@ -195,7 +207,7 @@ body {
   outline-offset: 2px;
 }
 
-.btn--enter {
+.btn--push {
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
@@ -203,19 +215,32 @@ body {
   padding: 16px 8px;
 }
 
-.btn--enter:hover {
+.btn--push:hover {
   background: var(--accent-hover);
 }
 
-/* Tall Enter button: rightmost column, spanning the four digit rows */
+/* Tall Push button: rightmost column, spanning the top three digit rows */
 .btn--tall {
   grid-column: 5;
-  grid-row: 1 / span 4;
+  grid-row: 1 / span 3;
 }
 
-.btn--enter.btn--tall {
+.btn--push.btn--tall {
   font-size: 0.95rem;
   padding: 16px 4px;
+}
+
+/* Pop button: rightmost column, bottom row, directly below the tall Push button */
+.btn--pop {
+  grid-column: 5;
+  grid-row: 4;
+  background: var(--surface-2);
+  font-size: 1.05rem;
+  padding: 16px 8px;
+}
+
+.btn--pop:hover {
+  background: #2c3140;
 }
 
 .btn--op {

@@ -25,7 +25,7 @@
       <div class="entry__display entry__display--empty" id="entryDisplay" aria-label="Current value">0</div>
     </section>
 
-    <!-- Digit keypad + operators (Enter is a tall button on the right) -->
+    <!-- Digit keypad + operators (Push is a tall button on the right; Pop sits below it) -->
     <section class="pad pad--keys" aria-label="Digits and operators">
       <button type="button" class="btn btn--digit" data-digit="7">7</button>
       <button type="button" class="btn btn--digit" data-digit="8">8</button>
@@ -46,14 +46,14 @@
       <button type="button" class="btn btn--digit" data-digit="." aria-label="Decimal point">.</button>
       <button type="button" class="btn btn--op" data-op="+" aria-label="Add">+</button>
 
-      <button type="button" class="btn btn--enter btn--tall" id="btnEnter" aria-label="Enter current value onto stack">Enter</button>
+      <button type="button" class="btn btn--push btn--tall" id="btnPush" aria-label="Push current value onto stack">Push</button>
+      <button type="button" class="btn btn--pop" id="btnPop" aria-label="Pop top value">Pop</button>
     </section>
 
-    <!-- Bottom row: sign, delete digit, drop, clear -->
+    <!-- Bottom row: sign, delete digit, clear -->
     <section class="pad pad--actions" aria-label="Actions">
       <button type="button" class="btn btn--ctrl" id="btnSign" aria-label="Change sign">&plusmn;</button>
       <button type="button" class="btn btn--ctrl" id="btnBackspace" aria-label="Delete last digit">&#9003;</button>
-      <button type="button" class="btn btn--ctrl" id="btnDrop" aria-label="Drop top value">Drop</button>
       <button type="button" class="btn btn--ctrl" id="btnClear" aria-label="Clear all">C</button>
     </section>
   </main>
