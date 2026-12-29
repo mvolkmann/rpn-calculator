@@ -200,6 +200,10 @@ body {
   grid-template-columns: repeat(5, 1fr);
 }
 
+.pad--unary {
+  grid-template-columns: repeat(4, 1fr);
+}
+
 .pad--actions {
   grid-template-columns: repeat(3, 1fr);
   margin-bottom: 0;
@@ -272,6 +276,16 @@ body {
 }
 
 .btn--op:hover {
+  background: var(--op-hover);
+}
+
+.btn--fn {
+  background: var(--op);
+  font-size: 1.15rem;
+  padding: 12px 8px;
+}
+
+.btn--fn:hover {
   background: var(--op-hover);
 }
 

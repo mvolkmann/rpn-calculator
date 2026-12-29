@@ -171,6 +171,69 @@
     applyOperator(op);
   }
 
+  // ---------- Unary (single-operand) operations ----------
+  function applyUnary(op) {
+    if (stack.length < 1) {
+      setHint("Stack is empty.", false);
+      return;
+    }
+    const a = stack.pop();
+
+    let result;
+    switch (op) {
+      case "pct":                       // percent: divide by 100
+        result = a / 100;
+        break;
+      case "sqr":                       // square
+        result = a * a;
+        break;
+      case "sqrt":                      // square root
+        if (a < 0) {
+          setHint("Cannot take the square root of a negative number.", false);
+          stack.push(a);
+          render();
+          return;
+        }
+        result = Math.sqrt(a);
+        break;
+      case "recip":                     // reciprocal
+        if (a === 0) {
+          setHint("Cannot divide by zero.", false);
+          stack.push(a);
+          render();
+          return;
+        }
+        result = 1 / a;
+        break;
+      default:
+        stack.push(a);
+        return;
+    }
+
+    if (!Number.isFinite(result)) {
+      setHint("Result is not a finite number.", false);
+      stack.push(a);
+      render();
+      return;
+    }
+
+    stack.push(result);
+    setHint("");
+    render();
+  }
+
+  // Unary buttons auto-commit a pending valid entry, then apply.
+  function handleUnary(op) {
+    if (currentEntry !== "") {
+      const value = parseEntry();
+      if (value !== null) {
+        push(value);
+        currentEntry = "";
+      }
+    }
+    applyUnary(op);
+  }
+
   // ---------- Rendering ----------
   function renderEntry() {
     if (currentEntry === "") {
@@ -234,6 +297,10 @@
 
   document.querySelectorAll("[data-op]").forEach((btn) => {
     btn.addEventListener("click", () => handleOperator(btn.dataset.op));
+  });
+
+  document.querySelectorAll("[data-unary]").forEach((btn) => {
+    btn.addEventListener("click", () => handleUnary(btn.dataset.unary));
   });
 
   btnPush.addEventListener("click", () => {
