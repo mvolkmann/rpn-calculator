@@ -1,9 +1,10 @@
 /* ============================================================
-   RPN Calculator — clean modern dark theme
+   RPN Calculator — themable (dark + light, defaults to system)
    ============================================================ */
 
 :root {
   --bg: #0f1117;
+  --bg-glow: #1a2035;
   --surface: #1a1d27;
   --surface-2: #232734;
   --border: #2e3342;
@@ -13,12 +14,32 @@
   --accent-hover: #6f9aff;
   --op: #2a3040;
   --op-hover: #333b50;
+  --btn-hover: #2c3140;
   --danger: #ff6b6b;
   --success: #4ade80;
+  --shadow: rgba(0, 0, 0, 0.45);
   --radius: 14px;
   --radius-sm: 10px;
   --font: "Segoe UI", system-ui, -apple-system, sans-serif;
   --mono: "SF Mono", "Cascadia Code", "Consolas", monospace;
+}
+
+[data-theme="light"] {
+  --bg: #eef1f6;
+  --bg-glow: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #e9edf4;
+  --border: #d4dae6;
+  --text: #1d2333;
+  --text-dim: #5d6577;
+  --accent: #3563d9;
+  --accent-hover: #2b53bd;
+  --op: #dde3ee;
+  --op-hover: #cfd7e6;
+  --btn-hover: #dde3ee;
+  --danger: #d43d3d;
+  --success: #1a9e50;
+  --shadow: rgba(30, 41, 66, 0.18);
 }
 
 * {
@@ -33,7 +54,7 @@ html, body {
 
 body {
   font-family: var(--font);
-  background: radial-gradient(1200px 800px at 50% -10%, #1a2035 0%, var(--bg) 55%);
+  background: radial-gradient(1200px 800px at 50% -10%, var(--bg-glow) 0%, var(--bg) 55%);
   color: var(--text);
   display: flex;
   align-items: center;
@@ -51,10 +72,11 @@ body {
   border: 1px solid var(--border);
   border-radius: calc(var(--radius) + 6px);
   padding: 24px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 20px 60px var(--shadow);
 }
 
 .calculator__header {
+  position: relative;
   text-align: center;
   margin-bottom: 18px;
 }
@@ -240,7 +262,7 @@ body {
 }
 
 .btn--pop:hover {
-  background: #2c3140;
+  background: var(--btn-hover);
 }
 
 .btn--op {
@@ -260,7 +282,7 @@ body {
 }
 
 .btn--digit:hover {
-  background: #2c3140;
+  background: var(--btn-hover);
 }
 
 .btn--zero {
@@ -275,8 +297,43 @@ body {
 }
 
 .btn--ctrl:hover {
-  background: #2c3140;
+  background: var(--btn-hover);
   color: var(--text);
+}
+
+/* ---------- Theme toggle (upper-right corner) ---------- */
+
+.theme-toggle {
+  position: absolute;
+  top: -4px;
+  right: 0;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-2);
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.theme-toggle:hover {
+  background: var(--btn-hover);
+  color: var(--text);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Show the icon of the mode you'd switch to: sun in dark, moon in light. */
+[data-theme="dark"] .theme-toggle__icon--moon,
+[data-theme="light"] .theme-toggle__icon--sun {
+  display: none;
 }
 
 /* ---------- Small screens ---------- */

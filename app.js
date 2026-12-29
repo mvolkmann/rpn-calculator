@@ -21,6 +21,7 @@
   const btnSign = document.getElementById("btnSign");
   const btnClear = document.getElementById("btnClear");
   const btnPop = document.getElementById("btnPop");
+  const btnTheme = document.getElementById("btnTheme");
 
   // ---------- Number formatting (stack display) ----------
   // Trims floating-point noise and falls back to exponent form for extremes.
@@ -248,6 +249,40 @@
   btnSign.addEventListener("click", toggleSign);
   btnPop.addEventListener("click", popStack);
   btnClear.addEventListener("click", clearAll);
+
+  // ---------- Theme (light / dark, defaults to system) ----------
+  const THEME_KEY = "rpn-theme";
+  const root = document.documentElement;
+  const colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
+
+  function systemTheme() {
+    return colorScheme.matches ? "dark" : "light";
+  }
+
+  function applyTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    const label = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+    btnTheme.setAttribute("aria-label", label);
+    btnTheme.setAttribute("title", label);
+  }
+
+  function savedTheme() {
+    const saved = localStorage.getItem(THEME_KEY);
+    return saved === "light" || saved === "dark" ? saved : null;
+  }
+
+  btnTheme.addEventListener("click", () => {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    localStorage.setItem(THEME_KEY, next);
+    applyTheme(next);
+  });
+
+  // Follow the system while no explicit choice has been made.
+  colorScheme.addEventListener("change", () => {
+    if (!savedTheme()) applyTheme(systemTheme());
+  });
+
+  applyTheme(savedTheme() || systemTheme());
 
   // ---------- Init ----------
   render();
