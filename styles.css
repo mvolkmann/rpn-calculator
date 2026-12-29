@@ -202,11 +202,11 @@ body {
 
 .pad--unary {
   grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 0;   /* last row */
 }
 
 .pad--actions {
   grid-template-columns: repeat(3, 1fr);
-  margin-bottom: 0;
 }
 
 /* ---------- Buttons ---------- */
