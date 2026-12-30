@@ -1,0 +1,375 @@
+/* ============================================================
+   RPN Calculator — themable (dark + light, defaults to system)
+   ============================================================ */
+
+:root {
+  --bg: #0f1117;
+  --bg-glow: #1a2035;
+  --surface: #1a1d27;
+  --surface-2: #232734;
+  --border: #2e3342;
+  --text: #e8eaf0;
+  --text-dim: #9aa0b0;
+  --accent: #5b8cff;
+  --push: #63d69a;
+  --push-hover: #80e4af;
+  --remove: #ff8585;
+  --remove-hover: #ffa0a0;
+  --action-text: #000;
+  --op: #2a3040;
+  --op-hover: #333b50;
+  --btn-hover: #2c3140;
+  --danger: #ff6b6b;
+  --success: #4ade80;
+  --shadow: rgba(0, 0, 0, 0.45);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "SF Mono", "Cascadia Code", "Consolas", monospace;
+}
+
+[data-theme="light"] {
+  --bg: #eef1f6;
+  --bg-glow: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #e9edf4;
+  --border: #d4dae6;
+  --text: #1d2333;
+  --text-dim: #5d6577;
+  --accent: #3563d9;
+  --push: #107344;
+  --push-hover: #0b5f38;
+  --remove: #b52b35;
+  --remove-hover: #98232c;
+  --action-text: #fff;
+  --op: #dde3ee;
+  --op-hover: #cfd7e6;
+  --btn-hover: #dde3ee;
+  --danger: #d43d3d;
+  --success: #1a9e50;
+  --shadow: rgba(30, 41, 66, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font);
+  background: radial-gradient(1200px 800px at 50% -10%, var(--bg-glow) 0%, var(--bg) 55%);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+/* ---------- Shell ---------- */
+
+.calculator {
+  width: 100%;
+  max-width: 380px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 6px);
+  padding: 24px;
+  box-shadow: 0 20px 60px var(--shadow);
+}
+
+.calculator__header {
+  position: relative;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.calculator__title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Stack display ---------- */
+
+.stack {
+  margin-bottom: 16px;
+}
+
+.stack__display {
+  --stack-row: 38px;   /* height of one stack row */
+  --stack-gap: 6px;    /* vertical gap between rows */
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  /* A fixed, scrollable window that shows five rows at a time:
+     5 rows + 4 gaps + top/bottom padding. */
+  height: calc(var(--stack-row) * 5 + var(--stack-gap) * 4 + 28px);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap);
+  overflow-y: auto;
+}
+
+/* When the stack is shorter than the window, sit the rows at the bottom; when
+   it overflows, keep the whole list scrollable (a plain justify-content:flex-end
+   would clip the overflowing top). */
+.stack__display > .stack__row:first-child {
+  margin-top: auto;
+}
+
+.stack__empty {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  text-align: center;
+  align-self: center;
+  margin: auto;
+}
+
+.stack__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--stack-row);
+  flex: 0 0 auto;
+  font-family: var(--mono);
+  font-size: 1.15rem;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  color: var(--text-dim);
+}
+
+.stack__row--top {
+  color: var(--text);
+  background: var(--surface-2);
+  font-weight: 600;
+  font-size: 1.35rem;
+}
+
+.stack__label {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  opacity: 0.7;
+}
+
+.stack__hint {
+  min-height: 20px;
+  margin-top: 8px;
+  font-size: 0.8rem;
+  text-align: center;
+  color: var(--danger);
+}
+
+.stack__hint--ok {
+  color: var(--success);
+}
+
+/* ---------- Current value display ---------- */
+
+.entry {
+  margin-bottom: 16px;
+}
+
+.entry__display {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 1.7rem;
+  line-height: 1.2;
+  text-align: right;
+  color: var(--text);
+  min-height: 1.4em;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
+
+.entry__display--empty {
+  color: var(--text-dim);
+  opacity: 0.45;
+}
+
+/* ---------- Button pads ---------- */
+
+.pad {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.pad--keys {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.pad--unary {
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 0;   /* last row */
+}
+
+.pad--actions {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  font-family: var(--font);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 8px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.05s;
+  user-select: none;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn--push {
+  background: var(--push);
+  border-color: var(--push);
+  color: var(--action-text);
+}
+
+.btn--push:hover {
+  background: var(--push-hover);
+}
+
+/* Tall Push button: rightmost column, spanning the top three digit rows */
+.btn--tall {
+  grid-column: 5;
+  grid-row: 1 / span 3;
+}
+
+.btn--push.btn--tall {
+  font-size: 0.95rem;
+  padding: 16px 4px;
+}
+
+/* Pop button: rightmost column, bottom row, directly below the tall Push button */
+.btn--pop {
+  grid-column: 5;
+  grid-row: 4;
+  padding: 16px 8px;
+}
+
+.btn--remove {
+  background: var(--remove);
+  border-color: var(--remove);
+  color: var(--action-text);
+}
+
+.btn--remove:hover {
+  background: var(--remove-hover);
+}
+
+.btn--op {
+  background: var(--op);
+  font-size: 1.4rem;
+  padding: 16px 8px;
+}
+
+.btn--op:hover {
+  background: var(--op-hover);
+}
+
+.btn--fn {
+  background: var(--op);
+  font-size: 1.15rem;
+  padding: 12px 8px;
+}
+
+.btn--fn:hover {
+  background: var(--op-hover);
+}
+
+.btn--digit {
+  background: var(--surface-2);
+  font-size: 1.25rem;
+  padding: 16px 8px;
+}
+
+.btn--digit:hover {
+  background: var(--btn-hover);
+}
+
+.btn--zero {
+  grid-column: span 2;
+}
+
+.pad--actions .btn {
+  font-size: 1.1rem;
+  padding: 12px 8px;
+}
+
+.btn--ctrl {
+  background: var(--surface-2);
+  color: var(--text-dim);
+}
+
+.btn--ctrl:hover {
+  background: var(--btn-hover);
+  color: var(--text);
+}
+
+/* ---------- Theme toggle (upper-right corner) ---------- */
+
+.theme-toggle {
+  position: absolute;
+  top: -4px;
+  right: 0;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-2);
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.theme-toggle:hover {
+  background: var(--btn-hover);
+  color: var(--text);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Show the icon of the mode you'd switch to: sun in dark, moon in light. */
+[data-theme="dark"] .theme-toggle__icon--moon,
+[data-theme="light"] .theme-toggle__icon--sun {
+  display: none;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 420px) {
+  .calculator {
+    padding: 18px;
+  }
+  .btn--op {
+    font-size: 1.2rem;
+  }
+}
