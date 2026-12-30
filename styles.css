@@ -11,7 +11,11 @@
   --text: #e8eaf0;
   --text-dim: #9aa0b0;
   --accent: #5b8cff;
-  --accent-hover: #6f9aff;
+  --push: #63d69a;
+  --push-hover: #80e4af;
+  --remove: #ff8585;
+  --remove-hover: #ffa0a0;
+  --action-text: #000;
   --op: #2a3040;
   --op-hover: #333b50;
   --btn-hover: #2c3140;
@@ -33,7 +37,11 @@
   --text: #1d2333;
   --text-dim: #5d6577;
   --accent: #3563d9;
-  --accent-hover: #2b53bd;
+  --push: #107344;
+  --push-hover: #0b5f38;
+  --remove: #b52b35;
+  --remove-hover: #98232c;
+  --action-text: #fff;
   --op: #dde3ee;
   --op-hover: #cfd7e6;
   --btn-hover: #dde3ee;
@@ -234,15 +242,13 @@ body {
 }
 
 .btn--push {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-  font-size: 1.05rem;
-  padding: 16px 8px;
+  background: var(--push);
+  border-color: var(--push);
+  color: var(--action-text);
 }
 
 .btn--push:hover {
-  background: var(--accent-hover);
+  background: var(--push-hover);
 }
 
 /* Tall Push button: rightmost column, spanning the top three digit rows */
@@ -260,13 +266,17 @@ body {
 .btn--pop {
   grid-column: 5;
   grid-row: 4;
-  background: var(--surface-2);
-  font-size: 1.05rem;
   padding: 16px 8px;
 }
 
-.btn--pop:hover {
-  background: var(--btn-hover);
+.btn--remove {
+  background: var(--remove);
+  border-color: var(--remove);
+  color: var(--action-text);
+}
+
+.btn--remove:hover {
+  background: var(--remove-hover);
 }
 
 .btn--op {
@@ -303,11 +313,14 @@ body {
   grid-column: span 2;
 }
 
+.pad--actions .btn {
+  font-size: 1.1rem;
+  padding: 12px 8px;
+}
+
 .btn--ctrl {
   background: var(--surface-2);
-  font-size: 1.1rem;
   color: var(--text-dim);
-  padding: 12px 8px;
 }
 
 .btn--ctrl:hover {
