@@ -22,6 +22,10 @@
   const btnClear = document.getElementById("btnClear");
   const btnPop = document.getElementById("btnPop");
   const btnTheme = document.getElementById("btnTheme");
+  const btnHelp = document.getElementById("btnHelp");
+  const btnHelpClose = document.getElementById("btnHelpClose");
+  const btnHelpDone = document.getElementById("btnHelpDone");
+  const helpDialog = document.getElementById("helpDialog");
 
   // ---------- Number formatting (stack display) ----------
   // Trims floating-point noise and falls back to exponent form for extremes.
@@ -350,6 +354,16 @@
   });
 
   applyTheme(savedTheme() || systemTheme());
+
+  // ---------- Help dialog ----------
+  btnHelp.addEventListener("click", () => helpDialog.showModal());
+  btnHelpClose.addEventListener("click", () => helpDialog.close());
+  btnHelpDone.addEventListener("click", () => helpDialog.close());
+
+  // Clicking the backdrop (the dialog element itself) closes it; Esc is native.
+  helpDialog.addEventListener("click", (event) => {
+    if (event.target === helpDialog) helpDialog.close();
+  });
 
   // ---------- Init ----------
   render();

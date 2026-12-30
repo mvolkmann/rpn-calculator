@@ -328,12 +328,12 @@ body {
   color: var(--text);
 }
 
-/* ---------- Theme toggle (upper-right corner) ---------- */
+/* ---------- Corner buttons (upper-left help, upper-right theme toggle) ---------- */
 
-.theme-toggle {
+.theme-toggle,
+.help-toggle {
   position: absolute;
   top: -4px;
-  right: 0;
   width: 38px;
   height: 38px;
   display: flex;
@@ -347,11 +347,21 @@ body {
   transition: background 0.15s, color 0.15s;
 }
 
+.help-toggle {
+  left: 0;
+}
+
+.theme-toggle {
+  right: 0;
+}
+
+.help-toggle:hover,
 .theme-toggle:hover {
   background: var(--btn-hover);
   color: var(--text);
 }
 
+.help-toggle:focus-visible,
 .theme-toggle:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -361,6 +371,157 @@ body {
 [data-theme="dark"] .theme-toggle__icon--moon,
 [data-theme="light"] .theme-toggle__icon--sun {
   display: none;
+}
+
+/* ---------- Help dialog ---------- */
+
+/* Scope every visual rule to [open]: a plain dialog.help rule would override
+   the UA stylesheet's display:none and render the closed dialog inline. */
+dialog.help[open] {
+  width: min(460px, calc(100vw - 32px));
+  max-height: min(80vh, 700px);
+  margin: auto;   /* the app's `* { margin: 0 }` reset kills UA centering */
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 6px);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 20px 60px var(--shadow);
+}
+
+dialog.help::backdrop {
+  background: rgba(8, 10, 16, 0.6);
+}
+
+@keyframes help-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+dialog.help[open] {
+  animation: help-in 0.18s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.help[open] {
+    animation: none;
+  }
+}
+
+.help__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.help__title {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.help__close {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-2);
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.help__close:hover {
+  background: var(--btn-hover);
+  color: var(--text);
+}
+
+.help__close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.help__body {
+  overflow-y: auto;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.help__body h3 {
+  margin: 16px 0 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+}
+
+.help__body h3:first-child {
+  margin-top: 12px;
+}
+
+.help__body ul,
+.help__body ol {
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+}
+
+.help__body li::marker {
+  color: var(--text-dim);
+}
+
+dialog.help kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  font-family: var(--mono);
+  font-size: 0.85em;
+  line-height: 1.4;
+}
+
+.help__result {
+  font-family: var(--mono);
+  font-weight: 600;
+  color: var(--push);
+}
+
+.help__tip {
+  margin-top: 16px;
+  color: var(--text-dim);
+}
+
+.help__footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.help__done {
+  padding: 10px 20px;
+  font-size: 0.95rem;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.help__done:hover {
+  filter: brightness(1.12);
 }
 
 /* ---------- Small screens ---------- */
