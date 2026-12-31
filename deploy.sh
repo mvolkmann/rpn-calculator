@@ -3,10 +3,22 @@ set -eo pipefail
 
 cd "$(dirname "$0")"
 repo=mvolkmann/rpn-calculator
-case "$(git remote get-url --push origin)" in
-  "https://github.com/$repo.git"|"git@github.com:$repo.git") ;;
-  *) echo "Expected origin to point to $repo" >&2; exit 1 ;;
-esac
+
+check_origin_url() {
+  local direction=$1 url
+  if IFS= read -r url && ! IFS= read -r; then
+    case "$url" in
+      "https://github.com/$repo.git"|"git@github.com:$repo.git") return 0 ;;
+    esac
+  fi
+  echo "Expected exactly one $direction URL for origin pointing to $repo" >&2
+  return 1
+}
+
+# Git pushes to every configured push URL, so check the full list.
+git remote get-url --all origin | check_origin_url fetch
+git remote get-url --push --all origin | check_origin_url push
+
 pages="repos/$repo/pages"
 files=(index.html styles.css app.js)
 tmp=$(mktemp -d)
